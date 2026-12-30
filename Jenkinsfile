@@ -1,6 +1,12 @@
 pipeline {
     agent none
     stages {
+        stage('Boom') {
+            agent any
+            steps {
+                sh 'exit 3'
+            }
+        }
         stage('Backend checks') {
             agent {
                 docker { image 'python:3.12.16-slim' }
