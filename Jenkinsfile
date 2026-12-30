@@ -1,13 +1,6 @@
 pipeline {
     agent none
     stages {
-        stage('Boom') {
-            agent any
-            steps {
-                writeFile file: 'r.xml', text: '<testsuite name="s" tests="1" failures="1"><testcase classname="c" name="t"><failure message="boom">x</failure></testcase></testsuite>'
-                junit 'r.xml'
-            }
-        }
         stage('Backend checks') {
             agent {
                 docker { image 'python:3.12.16-slim' }
