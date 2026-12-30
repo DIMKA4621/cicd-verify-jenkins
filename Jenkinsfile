@@ -4,7 +4,8 @@ pipeline {
         stage('Boom') {
             agent any
             steps {
-                sh 'exit 3'
+                writeFile file: 'r.xml', text: '<testsuite name="s" tests="1" failures="1"><testcase classname="c" name="t"><failure message="boom">x</failure></testcase></testsuite>'
+                junit 'r.xml'
             }
         }
         stage('Backend checks') {
